@@ -31,8 +31,10 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      # Unzipped artifacts are named after the file.
+      - run: mv app/build/outputs/apk/release/app-release.apk HidePrivacyIndicator.apk
       - uses: actions/upload-artifact@v7
         with:
-          name: HidePrivacyIndicator-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: HidePrivacyIndicator.apk
+          archive: false
           if-no-files-found: error
