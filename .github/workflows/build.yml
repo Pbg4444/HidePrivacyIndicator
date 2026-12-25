@@ -24,8 +24,10 @@ jobs:
           else
             echo "::warning::No KEYSTORE_BASE64 secret: using debug signing"
           fi
-      - uses: gradle/actions/setup-gradle@v5
-        with: { gradle-version: "9.9.3" }
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.9.3"
+          cache-provider: basic   # open source; the default provider has proprietary terms
       - run: gradle assembleRelease --stacktrace
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
