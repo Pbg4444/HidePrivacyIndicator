@@ -1,4 +1,4 @@
-# Hide Privacy Indicator (ColorOS 17)
+# Hide Privacy Indicator (ColorOS 17) - [LSPosed module](https://github.com/Xposed-Modules-Repo/eu.pbg4444.hideprivacyindicator)
 
 An Xposed module that hides the camera, microphone and location indicators:
 
