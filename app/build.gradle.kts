@@ -1,0 +1,43 @@
+plugins { id("com.android.application") }
+
+android {
+    namespace = "eu.pbg4444.hideprivacyindicator"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "eu.pbg4444.hideprivacyindicator"
+        minSdk = 37
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+    // Stable signing key: when KEYSTORE_FILE (+ KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) are set
+    // the release APK is signed with it, so new builds install over old ones.
+    // Without them it falls back to the debug key.
+    val ksFile = System.getenv("KEYSTORE_FILE")
+    if (!ksFile.isNullOrEmpty() && file(ksFile).exists()) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(ksFile)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    compileOnly("io.github.libxposed:api:102.0.0")
+}
